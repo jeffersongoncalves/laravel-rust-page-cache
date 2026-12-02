@@ -1,0 +1,16 @@
+[package]
+name = "laravel-rust-page-cache"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Full-page cache for guest GET requests in Laravel for Rust: pause, flush, forget a path, hit/miss stats"
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/laravel-rust-page-cache"
+keywords = ["laravel", "cache", "page-cache", "performance", "middleware"]
+
+[dependencies]
+bytes = "1.12.2"
+laravel-rust = { version = "0.1.3", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
