@@ -43,7 +43,7 @@ The key also varies by the `theme` cookie (`light` vs anything else) and by the 
 
 ## What gets cached
 
-- **Bypassed**: a request with an `Authorization` header, a `remember_*` cookie or a logged-in session (the `web` guard). Guests with a plain session stay cacheable.
+- **Bypassed**: a request with an `Authorization` header, a `remember_*` cookie or a logged-in user (`request.authenticated()`, any guard; a failed lookup also bypasses). Guests with a plain session stay cacheable.
 - **Stored**: only `200` responses with no `Cache-Control: no-store` and no cookies other than the session and `XSRF-TOKEN`. `Set-Cookie` and `Date` are dropped from the stored copy.
 - **Hits**: served with `X-Page-Cache: HIT`.
 

@@ -214,13 +214,9 @@ pub fn normalize_accept_encoding(value: &str) -> String {
     }
 }
 
-/// Session key the `web` guard stores the logged-in user under.
-// ponytail: mirrors laravel-rust's private `auth::SESSION_KEY`; other guards aren't detected.
-const AUTH_SESSION_KEY: &str = "_auth.web";
-
-/// An `Authorization` header, a `remember_*` cookie or a logged-in session means a personal page.
+/// An `Authorization` header, a `remember_*` cookie or a logged-in user means a personal page.
 /// Guests with a plain session (every `web` visitor after the first request) stay cacheable.
-fn carries_visitor_state(request: &Request) -> bool {
+async fn carries_visitor_state(request: &Request) -> bool {
     request.header("authorization").is_some()
         || request
             .header("cookie")
@@ -228,9 +224,8 @@ fn carries_visitor_state(request: &Request) -> bool {
             .split(';')
             .filter_map(|pair| pair.split('=').next())
             .any(|name| name.trim().starts_with("remember_"))
-        || request
-            .session()
-            .is_ok_and(|session| session.has(AUTH_SESSION_KEY))
+        // A failed user lookup counts as a visitor: never cache on doubt.
+        || request.authenticated().await.unwrap_or(true)
 }
 
 /// Cookies other than the session and `XSRF-TOKEN` mean the response is personal.
@@ -254,7 +249,10 @@ pub async fn cache_page(
     request: Request,
     next: Next,
 ) -> laravel::Result<Response> {
-    if !cache.is_active() || request.method() != Method::GET || carries_visitor_state(&request) {
+    if !cache.is_active()
+        || request.method() != Method::GET
+        || carries_visitor_state(&request).await
+    {
         return Ok(next.run(request).await);
     }
     let key = cache.key(&request);
