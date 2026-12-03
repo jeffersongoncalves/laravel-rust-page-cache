@@ -2,6 +2,10 @@
 
 # Laravel Rust Page Cache
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-rust-page-cache?style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-page-cache/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-rust-page-cache/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-page-cache/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-rust-page-cache?style=flat-square)](LICENSE.md)
+
 Full-page cache for guest `GET` requests in [Laravel for Rust](https://laravel.com/rust), with runtime controls: pause/resume, flush, forget one path, and hit/miss stats.
 
 Rust port of [jeffersongoncalves/laravel-page-cache](https://github.com/jeffersongoncalves/laravel-page-cache). Pages are cached in process memory rather than a cache store.
