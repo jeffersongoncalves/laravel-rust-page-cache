@@ -1,5 +1,5 @@
 [package]
-name = "laravel-rust-page-cache"
+name = "jeffersongoncalves-laravel-rust-page-cache"
 version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
@@ -7,6 +7,9 @@ description = "Full-page cache for guest GET requests in Laravel for Rust: pause
 license = "MIT"
 repository = "https://github.com/jeffersongoncalves/laravel-rust-page-cache"
 keywords = ["laravel", "cache", "page-cache", "performance", "middleware"]
+
+[lib]
+name = "laravel_rust_page_cache"
 
 [dependencies]
 bytes = "1.12.2"

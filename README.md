@@ -16,7 +16,7 @@ Rust port of [jeffersongoncalves/laravel-page-cache](https://github.com/jefferso
 
 ```toml
 [dependencies]
-laravel-rust-page-cache = "0.2"
+jeffersongoncalves-laravel-rust-page-cache = "0.2"
 ```
 
 ```rust
