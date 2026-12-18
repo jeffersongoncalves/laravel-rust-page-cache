@@ -17,8 +17,7 @@ fn normalizers() {
 }
 
 fn app(renders: Arc<AtomicUsize>) -> Application {
-    let mut env = Env::default();
-    env.set(vec![(
+    let env = Env::from_iter::<Vec<(String, String)>>(vec![(
         "APP_KEY".into(),
         "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=".into(),
     )]);
